@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enoteca Rosmarino - Menu Digitale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:wght@400;600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-black: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --burgundy: #722F37;
+            --dark-burgundy: #4A1F26;
+            --gold: #B8860B;
+            --champagne: #D4AF37;
+            --cream: #F5F5DC;
+            --beige: #E8DCC4;
+            --soft-white: #FAF9F6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: var(--deep-black);
+            color: var(--cream);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(114, 47, 55, 0.03) 2px,
+                    rgba(114, 47, 55, 0.03) 4px
+                );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .loader-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--deep-black) 0%, var(--charcoal) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            animation: fadeOut 0.8s ease-in-out 3s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .wine-glass-loader {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .wine-fill {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 0;
+            background: linear-gradient(180deg, var(--burgundy) 0%, var(--dark-burgundy) 100%);
+            border-radius: 0 0 40px 40px;
+            animation: fillWine 2.5s ease-in-out forwards;
+        }
+
+        @keyframes fillWine {
+            0% { height: 0; }
+            100% { height: 90px; }
+        }
+
+        .loader-text {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInText 1s ease-out 1s forwards;
+        }
+
+        .loader-subtext {
+            font-family: 'Crimson Text', serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--cream);
+            letter-spacing: 3px;
+            margin-top: 10px;
+            opacity: 0;
+            font-style: italic;
+            animation: fadeInText 1s ease-out 1.5s forwards;
+        }
+
+        @keyframes fadeInText {
+            to {
+                opacity: 1;
+            }
+        }
+
+        header {
+            text-align: center;
+            padding: 100px 40px 60px;
+            position: relative;
+            z-index: 3;
+            opacity: 0;
+            animation: fadeInDown 1.2s ease-out 3.2s forwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-ornament {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto 30px;
+        }
+
+        .main-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(48px, 7vw, 76px);
+            font-weight: 700;
+            color: var(--champagne);
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .subtitle {
+            font-family: 'Crimson Text', serif;
+            font-size: clamp(18px, 3vw, 24px);
+            font-weight: 400;
+            color: var(--beige);
+            letter-spacing: 4px;
+            font-style: italic;
+        }
+
+        .divider {
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--burgundy), transparent);
+            margin: 60px auto;
+            position: relative;
+        }
+
+        .divider::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--gold);
+            background: var(--deep-black);
+            padding: 0 15px;
+            font-size: 12px;
+        }
+
+        .menu-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 80px 0 50px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+
+        .section-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-family: 'Crimson Text', serif;
+            font-size: 18px;
+            color: var(--beige);
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .wine-category {
+            margin-bottom: 60px;
+        }
+
+        .category-title {
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--champagne);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(184, 134, 11, 0.3);
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.8s ease;
+        }
+
+        .category-title.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .wine-list {
+            display: grid;
+            gap: 0;
+        }
+
+        .wine-item {
+            padding: 20px 0 20px 25px;
+            border-bottom: 1px solid rgba(114, 47, 55, 0.15);
+            position: relative;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.5s ease;
+        }
+
+        .wine-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .wine-item:hover {
+            background: linear-gradient(90deg, transparent, rgba(114, 47, 55, 0.05), transparent);
+            padding-left: 30px;
+        }
+
+        .wine-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 0;
+            background: var(--gold);
+            transition: height 0.3s ease;
+        }
+
+        .wine-item:hover::before {
+            height: 100%;
+        }
+
+        .wine-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+            gap: 20px;
+        }
+
+        .wine-name {
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--champagne);
+            letter-spacing: 0.5px;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+
+        .wine-item:hover .wine-name {
+            transform: scale(1.05);
+            color: var(--gold);
+        }
+
+        .wine-year {
+            font-family: 'Lora', serif;
+            font-size: 15px;
+            color: var(--burgundy);
+            font-weight: 600;
+            min-width: 60px;
+            text-align: right;
+            transition: all 0.3s ease;
+        }
+
+        .wine-item:hover .wine-year {
+            transform: scale(1.08);
+        }
+
+        .wine-details {
+            font-family: 'Crimson Text', serif;
+            font-size: 15px;
+            color: var(--beige);
+            font-style: italic;
+            margin-bottom: 8px;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .wine-item:hover .wine-details {
+            transform: scale(1.03);
+            color: var(--soft-white);
+        }
+
+        .wine-pricing {
+            display: flex;
+            gap: 30px;
+            font-family: 'Lora', serif;
+            font-size: 16px;
+            color: var(--gold);
+            margin-top: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .wine-item:hover .wine-pricing {
+            transform: scale(1.05);
+        }
+
+        .wine-pricing span {
+            opacity: 0.7;
+            font-size: 13px;
+            color: var(--beige);
+            margin-right: 5px;
+        }
+
+        .appetizers-section {
+            margin: 60px 0;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(114, 47, 55, 0.06) 0%, rgba(26, 26, 26, 0.3) 100%);
+            border-left: 3px solid var(--burgundy);
+        }
+
+        .appetizers-title {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .appetizer-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 12px 0;
+            border-bottom: 1px dotted rgba(184, 134, 11, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .appetizer-item:last-child {
+            border-bottom: none;
+        }
+
+        .appetizer-item:hover {
+            transform: translateX(5px);
+        }
+
+        .appetizer-name {
+            font-family: 'Cinzel', serif;
+            font-size: 17px;
+            color: var(--champagne);
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .appetizer-item:hover .appetizer-name {
+            transform: scale(1.05);
+            color: var(--gold);
+        }
+
+        .appetizer-description {
+            font-family: 'Crimson Text', serif;
+            font-size: 14px;
+            color: var(--beige);
+            font-style: italic;
+            margin-top: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .appetizer-item:hover .appetizer-description {
+            transform: scale(1.02);
+            color: var(--soft-white);
+        }
+
+        .appetizer-price {
+            font-family: 'Lora', serif;
+            font-size: 17px;
+            color: var(--gold);
+            font-weight: 600;
+            white-space: nowrap;
+            margin-left: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .appetizer-item:hover .appetizer-price {
+            transform: scale(1.08);
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(180deg, transparent 0%, rgba(114, 47, 55, 0.1) 100%);
+            border-top: 1px solid rgba(184, 134, 11, 0.2);
+            position: relative;
+            z-index: 3;
+        }
+
+        .hours-section {
+            margin-bottom: 40px;
+        }
+
+        .hours-title {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .hours-schedule {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            margin: 10px 0;
+            background: linear-gradient(90deg, transparent, rgba(114, 47, 55, 0.08), transparent);
+            border-left: 3px solid var(--gold);
+            border-right: 3px solid var(--gold);
+        }
+
+        .hours-item.closed {
+            opacity: 0.6;
+            border-left-color: var(--burgundy);
+            border-right-color: var(--burgundy);
+        }
+
+        .hours-day {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            color: var(--champagne);
+            letter-spacing: 1px;
+        }
+
+        .hours-time {
+            font-family: 'Lora', serif;
+            font-size: 18px;
+            color: var(--beige);
+            font-weight: 600;
+        }
+
+        .hours-item.closed .hours-time {
+            color: var(--burgundy);
+            font-style: italic;
+        }
+
+        .footer-divider {
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(184, 134, 11, 0.3), transparent);
+            margin: 40px auto;
+        }
+
+        .footer-legal {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-top: 20px;
+        }
+
+        .footer-company {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            color: var(--gold);
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .footer-details {
+            font-family: 'Lora', serif;
+            font-size: 13px;
+            color: rgba(232, 220, 196, 0.7);
+            margin: 8px 0;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 80px 20px 40px;
+            }
+
+            .menu-container {
+                padding: 0 20px 60px;
+            }
+
+            .wine-pricing {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .hours-item {
+                flex-direction: column;
+                gap: 8px;
+                padding: 15px 20px;
+            }
+
+            .hours-day,
+            .hours-time {
+                font-size: 16px;
+            }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: fadeIn 1s ease-out 3.5s forwards;
+            z-index: 100;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(180deg, var(--gold), transparent);
+            margin: 0 auto;
+            animation: scrollPulse 2s ease-in-out infinite 4s;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grain-overlay"></div>
+
+    <div class="loader-screen">
+        <svg class="wine-glass-loader" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 10 L80 10 L70 60 Q 60 80 60 100 L60 110 L40 110 L40 100 Q40 80 50 60 Z" 
+                  fill="none" 
+                  stroke="#B8860B" 
+                  stroke-width="2"/>
+            <path d="M35 110 L85 110" 
+                  stroke="#B8860B" 
+                  stroke-width="3" 
+                  stroke-linecap="round"/>
+        </svg>
+        <div class="wine-fill"></div>
+        <div class="loader-text">Rosmarino</div>
+        <div class="loader-subtext">Enoteca</div>
+    </div>
+
+    <header>
+        <div class="header-ornament"></div>
+        <h1 class="main-title">Rosmarino</h1>
+        <p class="subtitle">Enoteca & Cucina Raffinata</p>
+    </header>
+
+    <div class="menu-container">
+        <div class="appetizers-section">
+            <h3 class="appetizers-title">Taglieri e Accompagnamenti</h3>
+            
+            <div class="appetizer-item">
+                <div>
+                    <div class="appetizer-name">Tagliere Salumi Toscani</div>
+                    <div class="appetizer-description">Finocchiona I.G.P., salame toscano, prosciutto crudo del Chianti, lardo di Colonnata</div>
+                </div>
+                <div class="appetizer-price">€ 18,00</div>
+            </div>
+
+            <div class="appetizer-item">
+                <div>
+                    <div class="appetizer-name">Tagliere Formaggi Toscani</div>
+                    <div class="appetizer-description">Pecorino stagionato, pecorino al tartufo, raveggiolo, ricotta di pecora, miele di castagno</div>
+                </div>
+                <div class="appetizer-price">€ 16,00</div>
+            </div>
+
+            <div class="appetizer-item">
+                <div>
+                    <div class="appetizer-name">Tagliere Misto Toscano</div>
+                    <div class="appetizer-description">Selezione di salumi e formaggi toscani, crostini, olive taggiasche, confetture</div>
+                </div>
+                <div class="appetizer-price">€ 22,00</div>
+            </div>
+
+            <div class="appetizer-item">
+                <div>
+                    <div class="appetizer-name">Crostini Toscani</div>
+                    <div class="appetizer-description">Crostini ai fegatini, pappa al pomodoro, lardo di Colonnata</div>
+                </div>
+                <div class="appetizer-price">€ 8,00</div>
+            </div>
+
+            <div class="appetizer-item">
+                <div>
+                    <div class="appetizer-name">Olive e Tarallini</div>
+                    <div class="appetizer-description">Olive taggiasche, olive verdi giganti, tarallini pugliesi</div>
+                </div>
+                <div class="appetizer-price">€ 5,00</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-header">
+            <h2 class="section-title">Carta dei Vini</h2>
+            <p class="section-subtitle">Selezione curata delle migliori etichette italiane e internazionali</p>
+        </div>
+
+        <div class="wine-category">
+            <h3 class="category-title">Vini Rossi - Toscana</h3>
+            <div class="wine-list">
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Brunello di Montalcino</div>
+                        <div class="wine-year">2017</div>
+                    </div>
+                    <div class="wine-details">Casanova di Neri - D.O.C.G. - Sangiovese grosso, elegante e strutturato</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 18,00</div>
+                        <div><span>Bottiglia:</span> € 95,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Brunello di Montalcino Riserva</div>
+                        <div class="wine-year">2015</div>
+                    </div>
+                    <div class="wine-details">Biondi Santi - D.O.C.G. - L'icona del Brunello, complessità infinita</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 280,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Chianti Classico Riserva</div>
+                        <div class="wine-year">2019</div>
+                    </div>
+                    <div class="wine-details">Castello di Ama - D.O.C.G. - Sangiovese, ciliegia matura e spezie</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 12,00</div>
+                        <div><span>Bottiglia:</span> € 58,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Chianti Classico Gran Selezione</div>
+                        <div class="wine-year">2018</div>
+                    </div>
+                    <div class="wine-details">Fontodi - D.O.C.G. - Eleganza e persistenza eccezionali</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 15,00</div>
+                        <div><span>Bottiglia:</span> € 75,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Vino Nobile di Montepulciano</div>
+                        <div class="wine-year">2018</div>
+                    </div>
+                    <div class="wine-details">Avignonesi - D.O.C.G. - Sangiovese nobile, vellutato</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 13,00</div>
+                        <div><span>Bottiglia:</span> € 62,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Sassicaia</div>
+                        <div class="wine-year">2019</div>
+                    </div>
+                    <div class="wine-details">Tenuta San Guido - Bolgheri D.O.C. - Cabernet Sauvignon, icona toscana</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 220,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Ornellaia</div>
+                        <div class="wine-year">2018</div>
+                    </div>
+                    <div class="wine-details">Tenuta dell'Ornellaia - Bolgheri Superiore D.O.C. - Bordeaux blend, potente ed elegante</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 195,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Tignanello</div>
+                        <div class="wine-year">2019</div>
+                    </div>
+                    <div class="wine-details">Antinori - Toscana I.G.T. - Sangiovese, Cabernet, il primo SuperTuscan</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 20,00</div>
+                        <div><span>Bottiglia:</span> € 110,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Masseto</div>
+                        <div class="wine-year">2017</div>
+                    </div>
+                    <div class="wine-details">Tenuta dell'Ornellaia - Toscana I.G.T. - 100% Merlot, espressione sublime</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 580,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wine-category">
+            <h3 class="category-title">Vini Rossi - Piemonte</h3>
+            <div class="wine-list">
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Barolo</div>
+                        <div class="wine-year">2018</div>
+                    </div>
+                    <div class="wine-details">Paolo Scavino - D.O.C.G. - Nebbiolo, elegante e austero</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 17,00</div>
+                        <div><span>Bottiglia:</span> € 88,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Barolo Brunate</div>
+                        <div class="wine-year">2017</div>
+                    </div>
+                    <div class="wine-details">Marcarini - D.O.C.G. - Cru storico, note di rosa e tartufo</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 19,00</div>
+                        <div><span>Bottiglia:</span> € 98,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Barbaresco</div>
+                        <div class="wine-year">2019</div>
+                    </div>
+                    <div class="wine-details">Gaja - D.O.C.G. - Nebbiolo, finezza e complessità</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 22,00</div>
+                        <div><span>Bottiglia:</span> € 115,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Barbera d'Alba Superiore</div>
+                        <div class="wine-year">2020</div>
+                    </div>
+                    <div class="wine-details">Aldo Conterno - D.O.C. - Fresco e fruttato, ottimo con i salumi</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 10,00</div>
+                        <div><span>Bottiglia:</span> € 48,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Roero Riserva</div>
+                        <div class="wine-year">2018</div>
+                    </div>
+                    <div class="wine-details">Matteo Correggia - D.O.C.G. - Nebbiolo giovane, speziato</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 11,00</div>
+                        <div><span>Bottiglia:</span> € 52,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wine-category">
+            <h3 class="category-title">Vini Rossi - Veneto</h3>
+            <div class="wine-list">
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Amarone della Valpolicella Classico</div>
+                        <div class="wine-year">2016</div>
+                    </div>
+                    <div class="wine-details">Zenato - D.O.C.G. - Corvina, Rondinella, potente e vellutato</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 15,00</div>
+                        <div><span>Bottiglia:</span> € 78,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Amarone della Valpolicella Riserva</div>
+                        <div class="wine-year">2013</div>
+                    </div>
+                    <div class="wine-details">Bertani - D.O.C.G. - Storica cantina, complessità straordinaria</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 125,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Valpolicella Ripasso Superiore</div>
+                        <div class="wine-year">2020</div>
+                    </div>
+                    <div class="wine-details">Masi - D.O.C. - Tecnica ripasso, ricco e morbido</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 9,00</div>
+                        <div><span>Bottiglia:</span> € 42,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wine-category">
+            <h3 class="category-title">Vini Rossi - Altre Regioni</h3>
+            <div class="wine-list">
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Sagrantino di Montefalco</div>
+                        <div class="wine-year">2017</div>
+                    </div>
+                    <div class="wine-details">Arnaldo Caprai - Umbria D.O.C.G. - Tannico e strutturato</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 13,00</div>
+                        <div><span>Bottiglia:</span> € 65,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Taurasi</div>
+                        <div class="wine-year">2016</div>
+                    </div>
+                    <div class="wine-details">Mastroberardino - Campania D.O.C.G. - Aglianico, il Barolo del Sud</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 14,00</div>
+                        <div><span>Bottiglia:</span> € 68,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Cannonau di Sardegna Riserva</div>
+                        <div class="wine-year">2018</div>
+                    </div>
+                    <div class="wine-details">Argiolas - Sardegna D.O.C. - Grenache sardo, speziato</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 10,00</div>
+                        <div><span>Bottiglia:</span> € 45,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Nero d'Avola</div>
+                        <div class="wine-year">2020</div>
+                    </div>
+                    <div class="wine-details">Planeta - Sicilia D.O.C. - Fruttato e mediterraneo</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 8,00</div>
+                        <div><span>Bottiglia:</span> € 38,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="wine-category">
+            <h3 class="category-title">Vini Bianchi - Piemonte & Nord Italia</h3>
+            <div class="wine-list">
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Gavi di Gavi</div>
+                        <div class="wine-year">2022</div>
+                    </div>
+                    <div class="wine-details">La Scolca - Piemonte D.O.C.G. - Cortese, fresco e minerale</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 11,00</div>
+                        <div><span>Bottiglia:</span> € 48,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Roero Arneis</div>
+                        <div class="wine-year">2022</div>
+                    </div>
+                    <div class="wine-details">Bruno Giacosa - Piemonte D.O.C.G. - Fiori bianchi e mandorla</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 10,00</div>
+                        <div><span>Bottiglia:</span> € 46,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Alto Adige Gewürztraminer</div>
+                        <div class="wine-year">2022</div>
+                    </div>
+                    <div class="wine-details">Elena Walch - Alto Adige D.O.C. - Aromatico e intenso</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 9,00</div>
+                        <div><span>Bottiglia:</span> € 42,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Lugana</div>
+                        <div class="wine-year">2022</div>
+                    </div>
+                    <div class="wine-details">Ca' dei Frati - Lombardia D.O.C. - Turbiana, elegante e sapido</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 9,00</div>
+                        <div><span>Bottiglia:</span> € 40,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wine-category">
+            <h3 class="category-title">Vini Bianchi - Friuli-Venezia Giulia</h3>
+            <div class="wine-list">
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Friulano Collio</div>
+                        <div class="wine-year">2022</div>
+                    </div>
+                    <div class="wine-details">Livio Felluga - D.O.C. - Mandorla amara, aromatico</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 9,00</div>
+                        <div><span>Bottiglia:</span> € 42,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Ribolla Gialla</div>
+                        <div class="wine-year">2021</div>
+                    </div>
+                    <div class="wine-details">Gravner - Friuli I.G.T. - Macerazione sulle bucce, unico</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 85,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Sauvignon Collio</div>
+                        <div class="wine-year">2022</div>
+                    </div>
+                    <div class="wine-details">Venica & Venica - D.O.C. - Fresco e minerale</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 10,00</div>
+                        <div><span>Bottiglia:</span> € 45,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wine-category">
+            <h3 class="category-title">Vini Bianchi - Centro & Sud Italia</h3>
+            <div class="wine-list">
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Verdicchio dei Castelli di Jesi Classico Superiore</div>
+                        <div class="wine-year">2021</div>
+                    </div>
+                    <div class="wine-details">Umani Ronchi - Marche D.O.C. - Sapido e persistente</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 8,00</div>
+                        <div><span>Bottiglia:</span> € 36,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Vermentino di Gallura</div>
+                        <div class="wine-year">2023</div>
+                    </div>
+                    <div class="wine-details">Capichera - Sardegna D.O.C.G. - Mediterraneo e sapido</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 10,00</div>
+                        <div><span>Bottiglia:</span> € 45,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Greco di Tufo</div>
+                        <div class="wine-year">2022</div>
+                    </div>
+                    <div class="wine-details">Feudi di San Gregorio - Campania D.O.C.G. - Mineralità vulcanica</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 9,00</div>
+                        <div><span>Bottiglia:</span> € 40,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Fiano di Avellino</div>
+                        <div class="wine-year">2022</div>
+                    </div>
+                    <div class="wine-details">Mastroberardino - Campania D.O.C.G. - Elegante e profumato</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 9,00</div>
+                        <div><span>Bottiglia:</span> € 38,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Etna Bianco</div>
+                        <div class="wine-year">2022</div>
+                    </div>
+                    <div class="wine-details">Benanti - Sicilia D.O.C. - Carricante, minerale e vibrante</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 11,00</div>
+                        <div><span>Bottiglia:</span> € 50,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="wine-category">
+            <h3 class="category-title">Spumanti Metodo Classico</h3>
+            <div class="wine-list">
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Franciacorta Satèn</div>
+                        <div class="wine-year">2019</div>
+                    </div>
+                    <div class="wine-details">Ca' del Bosco - Lombardia D.O.C.G. - Chardonnay, cremoso e raffinato</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 13,00</div>
+                        <div><span>Bottiglia:</span> € 65,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Franciacorta Brut</div>
+                        <div class="wine-year">N.V.</div>
+                    </div>
+                    <div class="wine-details">Bellavista - Lombardia D.O.C.G. - Eleganza lombarda</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 11,00</div>
+                        <div><span>Bottiglia:</span> € 52,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Franciacorta Rosé</div>
+                        <div class="wine-year">2018</div>
+                    </div>
+                    <div class="wine-details">Ferghettina - Lombardia D.O.C.G. - Pinot Nero, fine e persistente</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 12,00</div>
+                        <div><span>Bottiglia:</span> € 58,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Trento DOC Riserva</div>
+                        <div class="wine-year">2016</div>
+                    </div>
+                    <div class="wine-details">Ferrari Perlé - Trentino - Chardonnay, complessità alpina</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 48,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Alta Langa Brut</div>
+                        <div class="wine-year">2017</div>
+                    </div>
+                    <div class="wine-details">Contratto - Piemonte D.O.C.G. - Pinot Nero e Chardonnay</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 42,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wine-category">
+            <h3 class="category-title">Prosecco & Spumanti Italiani</h3>
+            <div class="wine-list">
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Prosecco Superiore Valdobbiadene Extra Dry</div>
+                        <div class="wine-year">2023</div>
+                    </div>
+                    <div class="wine-details">Nino Franco - Veneto D.O.C.G. - Glera, fresco e fruttato</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 7,00</div>
+                        <div><span>Bottiglia:</span> € 35,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Prosecco Superiore Cartizze</div>
+                        <div class="wine-year">2022</div>
+                    </div>
+                    <div class="wine-details">Bisol - Veneto D.O.C.G. - Il Grand Cru del Prosecco</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 45,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Lambrusco di Sorbara</div>
+                        <div class="wine-year">2023</div>
+                    </div>
+                    <div class="wine-details">Cleto Chiarli - Emilia-Romagna D.O.C. - Frizzante e fresco</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 22,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wine-category">
+            <h3 class="category-title">Champagne</h3>
+            <div class="wine-list">
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Moët & Chandon Brut Impérial</div>
+                        <div class="wine-year">N.V.</div>
+                    </div>
+                    <div class="wine-details">Francia - Champagne A.O.C. - Blend classico, icona mondiale</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 85,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Veuve Clicquot Yellow Label Brut</div>
+                        <div class="wine-year">N.V.</div>
+                    </div>
+                    <div class="wine-details">Francia - Champagne A.O.C. - Equilibrio e finezza</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 75,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Bollinger Special Cuvée</div>
+                        <div class="wine-year">N.V.</div>
+                    </div>
+                    <div class="wine-details">Francia - Champagne A.O.C. - Struttura e carattere</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 92,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Dom Pérignon Vintage</div>
+                        <div class="wine-year">2013</div>
+                    </div>
+                    <div class="wine-details">Francia - Champagne A.O.C. - Prestigio assoluto, complessità infinita</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 280,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Krug Grande Cuvée</div>
+                        <div class="wine-year">N.V.</div>
+                    </div>
+                    <div class="wine-details">Francia - Champagne A.O.C. - L'apice dell'arte dello Champagne</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 350,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Ruinart Blanc de Blancs</div>
+                        <div class="wine-year">N.V.</div>
+                    </div>
+                    <div class="wine-details">Francia - Champagne A.O.C. - 100% Chardonnay, purezza cristallina</div>
+                    <div class="wine-pricing">
+                        <div><span>Bottiglia:</span> € 95,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="wine-category">
+            <h3 class="category-title">Vini Dolci e da Meditazione</h3>
+            <div class="wine-list">
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Vin Santo del Chianti Classico</div>
+                        <div class="wine-year">2015</div>
+                    </div>
+                    <div class="wine-details">Isole e Olena - Toscana D.O.C. - Trebbiano e Malvasia, ambrato e vellutato</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice (50ml):</span> € 10,00</div>
+                        <div><span>Bottiglia (375ml):</span> € 45,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Passito di Pantelleria</div>
+                        <div class="wine-year">2020</div>
+                    </div>
+                    <div class="wine-details">Donnafugata - Sicilia D.O.C. - Moscato di Alessandria, dolce mediterraneo</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice (50ml):</span> € 8,00</div>
+                        <div><span>Bottiglia (375ml):</span> € 38,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Moscato d'Asti</div>
+                        <div class="wine-year">2023</div>
+                    </div>
+                    <div class="wine-details">Saracco - Piemonte D.O.C.G. - Dolce, aromatico e delicato</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice:</span> € 7,00</div>
+                        <div><span>Bottiglia:</span> € 32,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Picolit</div>
+                        <div class="wine-year">2019</div>
+                    </div>
+                    <div class="wine-details">Livio Felluga - Friuli D.O.C.G. - Raro e prezioso, miele e fiori</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice (50ml):</span> € 12,00</div>
+                        <div><span>Bottiglia (375ml):</span> € 65,00</div>
+                    </div>
+                </div>
+
+                <div class="wine-item">
+                    <div class="wine-header">
+                        <div class="wine-name">Recioto della Valpolicella</div>
+                        <div class="wine-year">2018</div>
+                    </div>
+                    <div class="wine-details">Masi - Veneto D.O.C.G. - Dolce e corposo, ciliegia sotto spirito</div>
+                    <div class="wine-pricing">
+                        <div><span>Calice (50ml):</span> € 9,00</div>
+                        <div><span>Bottiglia:</span> € 48,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="hours-section">
+            <div class="hours-title">Orari di Apertura</div>
+            <div class="hours-schedule">
+                <div class="hours-item">
+                    <span class="hours-day">Martedì - Sabato</span>
+                    <span class="hours-time">17:00 - 24:00</span>
+                </div>
+                <div class="hours-item">
+                    <span class="hours-day">Domenica</span>
+                    <span class="hours-time">17:00 - 23:00</span>
+                </div>
+                <div class="hours-item closed">
+                    <span class="hours-day">Lunedì</span>
+                    <span class="hours-time">Chiuso</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-divider"></div>
+        
+        <div class="footer-legal">
+            <div class="footer-company">
+                <strong>Enoteca Rosmarino S.r.l.</strong>
+            </div>
+            <div class="footer-details">
+                Via del Vino, 23 - 50125 Firenze (FI) | Tel: +39 055 1234567 | info@enotecarosmarino.it
+            </div>
+            <div class="footer-details">
+                P.IVA: 01234567890 | C.F.: 01234567890 | Rea: FI-987654
+            </div>
+            <div class="footer-details">
+                Capitale Sociale: € 50.000,00 i.v.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 80);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.wine-item, .section-header, .category-title').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        window.addEventListener('load', () => {
+            observeElements();
+        });
+    </script>
+</body>
+</html>
